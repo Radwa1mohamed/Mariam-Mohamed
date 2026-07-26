@@ -1252,7 +1252,7 @@
       color: var(--slate-gray);
   }
 
-    /* ==========================================================================
+ /* ==========================================================================
    تنسيقات قسم تفاصيل الاستشارة الفاخر والمطور (Premium Consult CSS)
    ========================================================================== */
 .premium-consult-section {
@@ -1260,6 +1260,7 @@
     background-color: var(--off-white);
     position: relative;
     z-index: 5;
+    overflow: hidden; /* لمنع أي خروج للعناصر عن حدود القسم */
 }
 
 .consult-wrapper {
@@ -1554,9 +1555,129 @@
 }
 
 
+/* ==========================================================================
+   Responsive Design & Media Queries (التجاوب الكامل مع كل الشاشات)
+   ========================================================================== */
 
+/* أجهزة التابلت والشاشات المتوسطة (Less than 992px) */
+@media screen and (max-width: 992px) {
+    .premium-consult-section {
+        padding: 80px 30px;
+    }
 
+    .consult-wrapper {
+        gap: 70px;
+    }
 
+    .main-consult-title {
+        font-size: 30px;
+    }
+
+    .consult-row, 
+    .consult-row.text-left-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* التحكم بترتيب العناصر عند العرض المقلوب على الموبايل والتابلت */
+    .consult-row.reverse-on-mobile .row-visual {
+        order: -1; /* لجعل الصورة تظهر أعلى النص في القسم الثاني */
+    }
+
+    .premium-image-frame {
+        height: 350px;
+    }
+
+    .cta-luxury-box {
+        padding: 40px 25px;
+    }
+}
+
+/* أجهزة الهواتف الذكية (Less than 768px) */
+@media screen and (max-width: 768px) {
+    .premium-consult-section {
+        padding: 60px 16px;
+    }
+
+    .consult-wrapper {
+        gap: 50px;
+    }
+
+    .main-consult-title {
+        font-size: 24px;
+    }
+
+    .main-consult-desc {
+        font-size: 14px;
+    }
+
+    .row-title {
+        font-size: 22px;
+    }
+
+    .row-desc {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .premium-image-frame {
+        height: 280px;
+        border-radius: 30px !important; /* تقليل الانحناءات الكبيرة لكي تناسب الشاشات الضيقة بأمان */
+    }
+
+    .cta-title {
+        font-size: 22px;
+    }
+
+    .cta-desc {
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    /* تحويل الأزرار لتكون تحت بعضها في الهواتف الصغيرة لضمان عدم ضغط النص */
+    .cta-buttons-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn-premium {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 14px;
+    }
+}
+
+/* الهواتف الصغيرة جداً (Less than 480px) */
+@media screen and (max-width: 480px) {
+    .premium-consult-section {
+        padding: 40px 12px;
+    }
+
+    .target-item {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .target-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        border-radius: 10px;
+    }
+
+    .target-text h4 {
+        font-size: 15px;
+    }
+
+    .target-text p, 
+    .step-info p {
+        font-size: 13px;
+    }
+
+    .step-number {
+        font-size: 22px;
+    }
+}
 
   /* ---------------------------------------------------- */
   /* --- التجاوب الكامل مع الجوال والشاشات المختلفة (Responsive) --- */
@@ -1879,8 +2000,9 @@
       }
   }
 
-
-  /* تنسيقات قسم الـ CTA الأخير (بلاطة بارزة بظل متدرج وحركة عائمة) */
+/* ==========================================================================
+   تنسيقات قسم الـ CTA الأخير (بلاطة بارزة بظل متدرج وحركة عائمة)
+   ========================================================================== */
 .final-cta-section-clean {
     padding: 120px 20px;
     background-color: #f8f9fa; /* خلفية خفيفة تبرز تباين البلاطة البيضاء فوقها */
@@ -1981,44 +2103,6 @@
     line-height: 1.7;
 }
 
-/* ليست وسائل التواصل الاجتماعي الاحترافية */
-.social-contact-list-clean {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    list-style: none;
-    padding: 0;
-    margin: 0 auto 40px auto;
-    flex-wrap: wrap;
-}
-
-.social-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    padding: 12px 24px;
-    border-radius: 12px;
-    color: var(--navy-dark, #0b132b);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 15px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
-}
-
-.social-btn i {
-    font-size: 18px;
-}
-
-/* تخصيص ألوان الأيقونات والـ Hover لكل منصة */
-.social-btn.whatsapp:hover { background: #25d366; color: #fff; border-color: #25d366; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.2); }
-.social-btn.instagram:hover { background: #e1306c; color: #fff; border-color: #e1306c; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(225, 48, 108, 0.2); }
-.social-btn.linkedin:hover { background: #0077b5; color: #fff; border-color: #0077b5; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 119, 181, 0.2); }
-.social-btn.email:hover { background: var(--navy-dark, #0b132b); color: #fff; border-color: var(--navy-dark, #0b132b); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(11, 19, 43, 0.2); }
-
 /* تنسيقات العلامة التوضيحية مع حركة تشير للأسفل */
 .social-instruction-label {
     display: flex;
@@ -2043,7 +2127,7 @@
     50% { transform: translateY(5px); }
 }
 
-/* تحويل مربعات التواصل إلى أيقونات دائرية معبرة وفخمة */
+/* قائمة وسائل التواصل الاجتماعي كأيقونات دائرية فخمة */
 .social-contact-list-clean {
     display: flex;
     justify-content: center;
@@ -2085,6 +2169,7 @@
     visibility: hidden;
     transition: all 0.3s ease;
     white-space: nowrap;
+    pointer-events: none;
 }
 
 .social-icon-btn:hover .tooltip-text {
@@ -2112,6 +2197,7 @@
     color: #6c757d;
     font-weight: 500;
     margin: 0;
+    text-align: center;
 }
 
 /* زر الاستشارة الرئيسي */
@@ -2120,10 +2206,12 @@
     font-size: 18px;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
     border-radius: 50px;
     box-shadow: 0 10px 25px rgba(255, 112, 140, 0.3);
     transition: all 0.3s ease;
+    text-decoration: none;
 }
 
 .btn-large-clean:hover {
@@ -2131,29 +2219,79 @@
     box-shadow: 0 15px 30px rgba(255, 112, 140, 0.4);
 }
 
-/* للتجاوب مع الشاشات الصغيرة والموبايل */
-@media (max-width: 768px) {
+
+/* ==========================================================================
+   Responsive Design & Media Queries (التجاوب الكامل مع الموبايل والتابلت)
+   ========================================================================== */
+@media screen and (max-width: 992px) {
     .final-cta-section-clean {
-        padding: 60px 15px;
+        padding: 80px 20px;
     }
     .floating-tile-card {
-        padding: 40px 20px;
+        padding: 50px 30px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .final-cta-section-clean {
+        padding: 50px 12px;
+    }
+
+    .floating-tile-card {
+        padding: 35px 20px;
         border-radius: 24px;
-        animation: none; /* إيقاف الحركة في الموبايل لضمان تجربة تصفح هادئة وسلسة */
+        animation: none; /* إيقاف حركة الطفو في الموبايل لضمان ثبات وراحة العين */
     }
+
     .cta-clean-title {
-        font-size: 24px;
+        font-size: 22px;
+        line-height: 1.35;
     }
+
     .cta-clean-text {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .social-instruction-label {
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .social-contact-list-clean {
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .social-icon-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+
+    /* إخفاء الـ Tooltip في الموبايل لأنه لا يوجد Hover حقيقي باللمس ولمنع أي مشاكل في العرض */
+    .social-icon-btn .tooltip-text {
+        display: none;
+    }
+
+    .btn-large-clean {
+        width: 100%;
+        padding: 14px 20px;
         font-size: 15px;
     }
-    .social-contact-list-clean {
-        gap: 10px;
+
+    .consultation-subtext {
+        font-size: 13px;
+        padding: 0 10px;
     }
-    .social-btn {
-        padding: 10px 16px;
-        font-size: 14px;
-        width: 45%;
-        justify-content: center;
+}
+
+@media screen and (max-width: 480px) {
+    .floating-tile-card {
+        padding: 25px 15px;
+    }
+    
+    .cta-clean-title {
+        font-size: 20px;
     }
 }
