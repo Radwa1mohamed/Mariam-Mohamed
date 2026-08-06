@@ -231,7 +231,7 @@
   .play-icon {
       color: var(--navy-dark);
       font-size: 14px;
-      transform: rotate(180deg);
+      transform: none;
   }
 
   .video-btn-wrapper:hover .video-btn {
@@ -242,6 +242,12 @@
   .video-btn-wrapper:hover .play-icon {
       color: var(--white-pure);
   }
+
+  /* إلغاء أي انعكاس لأيقونات الأزرار في الهيرو */
+.video-btn .play-icon i {
+    transform: none !important;
+    display: inline-block;
+}
 
   .video-text {
       font-size: 15px;
@@ -1075,102 +1081,209 @@
       }
   }
 
-  /* --- قسم الشهادات الفاخر (محدث بإمكانية إضافة صورة الشهادة) --- */
-  .certificates-section {
-      padding: 100px 80px;
-      background-color: var(--white-pure);
-      border-radius: 0 0 160px 0;
-  }
+   /* --- قسم الشهادات والاعتمادات (Slider) --- */
+        .certificates-section {
+            padding: 100px 40px;
+            background-color: var(--white-pure);
+            border-radius: 0 0 160px 0;
+            margin: 0 auto;
+        }
 
-  .certificates-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-  }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
 
-  .certificate-card {
-      background-color: var(--off-white);
-      border-radius: 40px;
-      position: relative;
-      border: 1px solid rgba(0, 0, 0, 0.03);
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      /* لحماية انحناء الحواف مع الصورة */
-  }
+        .section-tag {
+            display: inline-block;
+            background-color: rgba(240, 98, 146, 0.1);
+            color: var(--pink-soft);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
 
-  .certificate-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 15px 35px rgba(10, 25, 47, 0.06);
-      background-color: var(--white-pure);
-      border-color: rgba(240, 98, 146, 0.2);
-  }
+        .section-title {
+            font-size: 32px;
+            color: var(--navy-dark);
+            font-weight: 800;
+            margin: 0;
+        }
 
-  /* حاوية صورة الشهادة لتظهر متناسقة */
-  .certificate-img-container {
-      width: 100%;
-      height: 200px;
-      background-color: var(--navy-dark);
-      overflow: hidden;
-      position: relative;
-  }
+        /* Slider Container Styles */
+        .certificates-slider-container {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 10px;
+        }
 
-  .certificate-img-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-  }
+        .certificates-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            gap: 30px;
+        }
 
-  .certificate-card:hover .certificate-img-container img {
-      transform: scale(1.05);
-  }
+        .certificate-card {
+            min-width: calc(33.333% - 20px);
+            box-sizing: border-box;
+            background-color: var(--off-white);
+            border-radius: 40px;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
 
-  /* محتوى تفاصيل الشهادة تحت الصورة */
-  .certificate-content {
-      padding: 30px 25px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-grow: 1;
-          background-color: var(--off-white);
+        .certificate-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(10, 25, 47, 0.08);
+            background-color: var(--white-pure);
+            border-color: rgba(240, 98, 146, 0.3);
+        }
 
-  }
+        /* حاوية صورة الشهادة لتظهر متناسقة */
+        .certificate-img-container {
+            width: 100%;
+            height: 200px;
+            background-color: var(--navy-dark);
+            overflow: hidden;
+            position: relative;
+        }
 
-  .certificate-badge {
-      position: absolute;
-      top: 15px;
-      left: 20px;
-      background-color: var(--pink-soft);
-      color: var(--white-pure);
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      z-index: 2;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  }
+        .certificate-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
 
-  .certificate-card h3 {
-      font-size: 19px;
-      color: var(--navy-dark);
-      margin-bottom: 8px;
-      font-weight: 700;
-  }
+        .certificate-card:hover .certificate-img-container img {
+            transform: scale(1.05);
+        }
 
-  .certificate-source {
-      font-size: 14px;
-      color: var(--pink-soft);
-      font-weight: 700;
-      margin-bottom: 12px;
-  }
+        /* محتوى تفاصيل الشهادة تحت الصورة */
+        .certificate-content {
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+            background-color: var(--off-white);
+        }
 
-  .certificate-desc {
-      color: var(--slate-gray);
-      font-size: 14px;
-      line-height: 1.6;
-  }
+        .certificate-card:hover .certificate-content {
+            background-color: var(--white-pure);
+        }
+
+        .certificate-badge {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            background-color: var(--pink-soft);
+            color: var(--white-pure);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .certificate-card h3 {
+            font-size: 19px;
+            color: var(--navy-dark);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .certificate-source {
+            font-size: 14px;
+            color: var(--pink-soft);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .certificate-desc {
+            color: var(--slate-gray);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+
+
+
+        /* Slider Controls (Arrows & Dots) */
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .slider-btn {
+            background-color: var(--navy-dark);
+            color: var(--white-pure);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(10, 25, 47, 0.15);
+        }
+
+        .slider-btn:hover {
+            background-color: var(--pink-soft);
+            transform: scale(1.05);
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+            cursor: pointer;
+            transition: background-color 0.3s ease, width 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: var(--pink-soft);
+            width: 28px;
+            border-radius: 6px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .certificate-card {
+                min-width: calc(50% - 15px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .certificate-card {
+                min-width: 100%;
+            }
+            .certificates-section {
+                padding: 60px 20px;
+            }
+        }
+  
 
   /* --- قسم آراء العملاء / الفيدباكس الفاخر --- */
   .testimonials-section {
@@ -2295,3 +2408,4 @@
         font-size: 20px;
     }
 }
+
