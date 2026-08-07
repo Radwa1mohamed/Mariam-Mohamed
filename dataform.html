@@ -10,12 +10,11 @@
     
     <style>
         :root {
-            /* سيطرة كاملة للون الأوف وايت الفخم مع تباين ألوان البراند */
-            --bg-offwhite: #FAF8F5;     /* لون الأوف وايت الأساسي للخلفية */
-            --navy-dark: #0F3345;       /* الكحلي الداكن للنصوص والعناصر القيادية */
-            --pink-accent: #E056A0;     /* الوردي الزاهي للتركيز والأزرار */
-            --pink-soft: #F5EBF3;       /* الوردي الناعم اللطيف */
-            --bg-card: #ffffff;         /* الأبيض النقي للصندوق لجعل الأوف وايت يبرز بوضوح */
+            --bg-offwhite: #FAF8F5;
+            --navy-dark: #0F3345;
+            --pink-accent: #E056A0;
+            --pink-soft: #F5EBF3;
+            --bg-card: #ffffff;
             
             --color-text-dark: #0F3345;
             --color-text-muted: #53707e;
@@ -32,7 +31,7 @@
 
         body {
             font-family: 'Cairo', sans-serif;
-background-color: var(  --navy-dark);
+            background-color: var(--navy-dark);
             color: var(--color-text-dark);
             min-height: 100vh;
             display: flex;
@@ -43,7 +42,6 @@ background-color: var(  --navy-dark);
             line-height: 1.8;
         }
 
-        /* حاوية الحجز المحدثة بشكل احترافي */
         .booking-container {
             width: 100%;
             max-width: 600px;
@@ -56,13 +54,29 @@ background-color: var(  --navy-dark);
             transition: var(--transition-smooth);
         }
 
-        /* تنسيق الهيدر العلوي الاحترافي الجديد تماماً ليكون مضبوطاً ومتناسقاً */
+        /* --- زر العودة العلوي السريع --- */
+        .back-home-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .back-home-top:hover {
+            color: var(--pink-accent);
+            transform: translateX(4px); /* إزاحة خفيفة لليمين مع الاتجاه العربي */
+        }
+
         .booking-header {
             text-align: center;
             margin-bottom: 35px;
         }
 
-        /* شريط الأيقونات العلوي لعرض أنواع الاستشارات بشكل منسق جداً */
         .header-badges-row {
             display: flex;
             justify-content: center;
@@ -155,7 +169,6 @@ background-color: var(  --navy-dark);
             font-size: 13px;
         }
 
-        /* زر الإرسال الاحترافي الفخم باللون الوردي المعتمد */
         .submit-btn {
             width: 100%;
             padding: 16px;
@@ -177,6 +190,7 @@ background-color: var(  --navy-dark);
             transform: translateY(-2px);
         }
 
+        /* --- صندوق النجاح وزر الرجوع بعد التسجيل --- */
         .success-message {
             display: none; 
             text-align: center;
@@ -206,6 +220,30 @@ background-color: var(  --navy-dark);
         .success-message p {
             color: var(--color-text-muted);
             font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 30px;
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(15, 51, 69, 0.2);
+        }
+
+        .home-btn:hover {
+            background-color: var(--pink-accent);
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(224, 86, 160, 0.35);
         }
 
         @keyframes fadeIn {
@@ -237,6 +275,12 @@ background-color: var(  --navy-dark);
 <section id="booking-section" class="booking-container">
     
     <div id="form-content">
+        <!-- زر رجوع سريع أعلى الصفحة -->
+        <a href="index.html" class="back-home-top">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            العودة للصفحة الرئيسية
+        </a>
+
         <div class="booking-header">
             <div class="header-badges-row">
                 <div class="header-badge">
@@ -276,8 +320,7 @@ background-color: var(  --navy-dark);
                 <input type="tel" name="رقم الهاتف" id="phone" required placeholder="01xxxxxxxxx">
             </div>
 
-            <!-- تم الحفاظ على اختياراتكِ الأصلية تماماً بناءً على طلبكِ -->
-          <div class="form-group">
+            <div class="form-group">
                 <label for="session-type">نوع الجلسة / الاستشارة</label>
                 <select name="نوع الجلسة" id="session-type" required>
                     <option value="" disabled selected>اختر نوع الاستشارة</option>
@@ -307,6 +350,7 @@ background-color: var(  --navy-dark);
         </form>
     </div>
 
+    <!-- صندوق النجاح بعد التسجيل مع زر العودة للصفحة الرئيسية -->
     <div id="success-box" class="success-message">
         <div class="success-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -315,6 +359,12 @@ background-color: var(  --navy-dark);
         </div>
         <h3>تم طلب الاستشارة بنجاح!</h3>
         <p>شكراً لكِ، سنتواصل معكِ عبر الواتساب في أقرب وقت لتأكيد الموعد النهائي للاستشارة الفردية.</p>
+
+        <!-- زر العودة للرئيسية بعد إتمام التسجيل -->
+        <a href="index.html" class="home-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            العودة للصفحة الرئيسية
+        </a>
     </div>
 
 </section>

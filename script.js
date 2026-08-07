@@ -388,3 +388,58 @@ document.addEventListener('DOMContentLoaded', function() {
     updateDots();
     updateSlider();
 });
+
+const backToTopBtn = document.getElementById('backToTop');
+
+    // إظهار الزر عند النزول لأسفل بمقدار 300 بكسل
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    });
+
+    // الصعود للأعلى بسلاسة عند الضغط على الزر
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth' // حركة صعود ناعمة
+        });
+    });
+
+
+    document.getElementById('footer-contact-form').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
+        const form = this;
+        const submitBtn = document.getElementById('footer-submit-btn');
+        const successMsg = document.getElementById('footer-success-msg');
+        
+        submitBtn.textContent = 'جاري التسجيل...';
+        submitBtn.disabled = true;
+        
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: {
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                form.reset(); // تفريغ حقول الإدخال
+                submitBtn.style.display = 'none'; // إخفاء زر الإرسال
+                successMsg.style.display = 'block'; // إظهار رسالة "تم التسجيل"
+            } else {
+                alert('عذراً، حدث خطأ ما. يرجى المحاولة مرة أخرى.');
+                submitBtn.textContent = 'إرسال الطلب';
+                submitBtn.disabled = false;
+            }
+        })
+        .catch(error => {
+            alert('عذراً، يرجى التحقق من اتصالك بالإنترنت.');
+            submitBtn.textContent = 'إرسال الطلب';
+            submitBtn.disabled = false;
+        });
+    });

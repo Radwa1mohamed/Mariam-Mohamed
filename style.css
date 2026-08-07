@@ -664,6 +664,20 @@
       max-width: 500px;
   }
 
+  /* تنسيق روابط التواصل لتظهر بلون أبيض ناصع ومريح */
+.contact-info-list a {
+    color: var(--white-pure, #ffffff) !important;
+    text-decoration: none !important;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* عند مرور الماوس على الرابط */
+.contact-info-list a:hover {
+    color: var(--pink-soft, #EAE8DC) !important;
+}
+
   .contact-info-list {
       list-style: none;
   }
@@ -737,24 +751,122 @@
       background-color: var(--pink-hover);
   }
 
-  .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-  }
+  /* --- تنسيق الجزء السفلي للفوتر (توسيط كامل) --- */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 30px;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column; /* السر هنا: بيخلي النص فوق والأيقونات تحته */
+    align-items: center; /* بيسنترهم في نص الشاشة بالظبط */
+    justify-content: center;
+    text-align: center;
+    gap: 20px; /* المسافة بين النص والأيقونات */
+}
+
+
 
   .footer-bottom p {
       color: rgba(255, 255, 255, 0.5);
       font-size: 14px;
   }
 
+  
+
+  /* تنسيق رابط اسمك (المهندسة رضوى محمد) */
+.dev-link {
+   color: var(--pink-soft, #ff6b81) !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* مسافة بسيطة بين الكلمة والأيقونة */
+    transition: all 0.3s ease;
+}
+
+
+.dev-link:hover {
+    opacity: 0.9;
+    text-decoration: underline !important;
+}
+
+.dev-link:hover .dev-whatsapp-icon {
+    transform: scale(1.3); /* تكبير اللوجو حركة بسيطة ولطيفة */
+}
+
   .social-links {
       display: flex;
       gap: 20px;
   }
 
+  .dev-link {
+    color: var(--pink-soft, #ff6b81) !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    cursor: pointer;
+}
+
+.dev-whatsapp-icon {
+    font-size: 15px;
+    transition: transform 0.3s ease;
+}
+  /* 1. صندوق الرسالة (Tooltip) */
+.dev-link::before {
+   content: attr(data-tooltip);
+    position: absolute;
+    top: 125%; /* خليناها تظهر أسفل الاسم مباشرة عشان الـ overflow ما يقصهاش */
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+    background-color: #EAE8DC; /* لون بينك عشان تلفت الانتباه وتظهر فوراً */
+    color: #0c0c0c;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    
+    /* إخفاء افتراضي */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 9999; /* عشان تظهر فوق أي حاجة */
+}
+
+/* 2. السهم الصغير النازل من الرسالة باتجاه الاسم */
+.dev-link::after {
+   content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent transparent #ee7184 transparent;
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* --- التأثير عند مرُور الماوس (Hover) --- */
+.dev-link:hover::before,
+.dev-link:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0); /* تظهر وتطلع لفوق سنة بسيطة */
+}
+
+.dev-link:hover .dev-whatsapp-icon {
+    transform: scale(1.25); /* تكبير أيقونة الواتساب مع الهوفر */
+}
   .social-links a {
       width: 40px;
       height: 40px;
@@ -2686,3 +2798,41 @@
     }
 }
 
+/* --- زر العودة للأعلى (Back to Top) --- */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    left: 30px; /* تثبيته في الزاوية اليسرى */
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: var(--pink-soft, #ff6b81); /* اللون البينك المميز */
+    color: #ffffff;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    
+    /* إخفاء الزر افتراضياً مع إضافة تأثير للظهور */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease-in-out;
+    z-index: 9999; /* لضمان ظهوره فوق جميع العناصر */
+}
+
+/* عند ظهور الزر بالـ JavaScript */
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* تأثير عند الوقوف بالماوس */
+.back-to-top:hover {
+    background-color: var(--navy-dark, #0b132b);
+    color: var(--pink-soft, #ff6b81);
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
