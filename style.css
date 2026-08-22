@@ -50,7 +50,6 @@
       /* تعديل انحنائية الزاوية لتناسب الاتجاه العربي في أسفل اليسار بعد التعديل */
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
       position: relative;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
       overflow: visible; /* هام جداً لعمل التثبيت */
