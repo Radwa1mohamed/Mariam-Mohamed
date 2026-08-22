@@ -53,6 +53,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      overflow: visible; /* هام جداً لعمل التثبيت */
   }
 
   /* بقع ضوئية جمالية بالخلفية لمنع الملل البصري */
@@ -75,12 +76,15 @@
       align-items: center;
       /* زيادة الـ padding العلوي والسفلي لزيادة الارتفاع */
       padding: 30px 70px 10px 70px;
-      position: relative;
-      z-index: 10;
+     /* تثبيت شريط التنقل في أعلى الشاشة */
+        position: sticky;
+        top: 0;
+        z-index: 1000;
       /* إضافة لون خلفية مميز للفصل البصري */
       background-color: var(--off-white);
       /* إضافة حدود سفلية خفيفة جداً لتعزيز الفصل (اختياري) */
       border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 60px 60px 0 0; /* الحفاظ على تدوير الزوايا العلوية */
   }
 
   .logo {
@@ -2835,4 +2839,149 @@
     color: var(--pink-soft, #ff6b81);
     transform: translateY(-5px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ================= Ticker Section Styles ================= */
+.brands-section {
+    padding: 50px 15px;
+    background: linear-gradient(180deg, #ffffff 0%, #f9f9fb 100%);
+    overflow: hidden;
+    text-align: center;
+}
+
+.brands-header {
+    margin-bottom: 30px;
+}
+
+.brands-header .section-title {
+    font-size: 1.8rem;
+    margin-top: 10px;
+    line-height: 1.4;
+}
+
+.brands-ticker {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 15px 0;
+    /* التدرج الشفاف على الأطراف لدمج الحركة */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.brands-track {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    width: max-content;
+    animation: scrollLogos 25s linear infinite;
+    will-change: transform;
+}
+
+/* إيقاف الحركة عند تحريك الماوس أو اللمس للتركيز على اللوجو */
+.brands-ticker:hover .brands-track {
+    animation-play-state: paused;
+}
+
+.brand-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    flex-shrink: 0; /* منع انكماش العنصر داخل الشريط */
+}
+
+/* عند مرور الماوس أو الضغط */
+.brand-item:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-color: var(--pink-soft, #e91e63);
+}
+
+.brand-item img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* حركة التمرير المستمر */
+@keyframes scrollLogos {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(50%); /* متوافق مع الاتجاه RTL */
+    }
+}
+
+/* ================= التجاوب مع مختلف الشاشات (Responsive) ================= */
+
+/* الشاشات المتوسطة (التابلت / أجهزة اللابتوب الصغيرة) */
+@media (max-width: 991px) {
+    .brands-section {
+        padding: 40px 15px;
+    }
+
+    .brands-header .section-title {
+        font-size: 1.5rem;
+    }
+
+    .brands-track {
+        gap: 25px;
+        animation-duration: 20s; /* تسريع الحركة قليلاً لتناسب الشاشات الأصغر */
+    }
+
+    .brand-item {
+        padding: 10px 20px;
+    }
+
+    .brand-item img {
+        height: 35px;
+    }
+}
+
+/* الشاشات الصغيرة (الهواتف الذكية) */
+@media (max-width: 576px) {
+    .brands-section {
+        padding: 30px 10px;
+    }
+
+    .brands-header .section-title {
+        font-size: 1.25rem;
+    }
+
+    .brands-ticker {
+        /* تقليل نسبة الشفافية على الجوانب للحصول على مساحة أكبر لعرض اللوجوهات على الهاتف */
+        mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+
+    .brands-track {
+        gap: 15px;
+        animation-duration: 15s;
+    }
+
+    .brand-item {
+        padding: 8px 16px;
+        border-radius: 10px;
+    }
+
+    .brand-item img {
+        height: 28px;
+    }
+
+    /* تكبير طفيف عند اللمس على الشاشات الصغيرة لتفادي الخروج عن حدود الشاشة */
+    .brand-item:hover {
+        transform: translateY(-3px) scale(1.04);
+    }
 }
