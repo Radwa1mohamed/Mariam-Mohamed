@@ -70,20 +70,22 @@
 
   /* --- شريط التنقل العلوي (تم التعديل) --- */
   .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      /* زيادة الـ padding العلوي والسفلي لزيادة الارتفاع */
-      padding: 30px 70px 10px 70px;
-     /* تثبيت شريط التنقل في أعلى الشاشة */
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-      /* إضافة لون خلفية مميز للفصل البصري */
-      background-color: var(--off-white);
-      /* إضافة حدود سفلية خفيفة جداً لتعزيز الفصل (اختياري) */
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      border-radius: 60px 60px 0 0; /* الحفاظ على تدوير الزوايا العلوية */
+     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+
+    /* التثبيت في أعلى الشاشة بالكامل */
+    position: sticky;
+    top: 0;
+    width: 100% !important;
+    z-index: 99999 !important;
+
+    /* خلفية صلبة مستطيلة تمنع ظهور أي محتوى خلفها من الأجناب */
+    background-color: var(--off-white) !important;
+    border-radius: 0 !important; /* مستطيل حاد بدون أي انحناءات علوية */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   }
 
   .logo {

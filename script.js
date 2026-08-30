@@ -1,19 +1,40 @@
 /* ==========================================
    1. القائمة الجانبية للموبايل (Navigation Menu)
    ========================================== */
-function toggleMenu() {
-    const nav = document.getElementById("navLinks");
-    if (nav) nav.classList.toggle("active");
-}
+/* ==========================================
+   1. التحكم بالقائمة الجانبية للموبايل
+   ========================================== */
+document.addEventListener("DOMContentLoaded", () => {
+    const navLinks = document.querySelector('.nav-links');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navItems = document.querySelectorAll('.nav-links a');
 
-function closeMenu() {
-    // نغلق القائمة فقط إذا كنا في عرض الموبايل
-    if (window.innerWidth <= 768) {
-        const nav = document.getElementById("navLinks");
-        if (nav) nav.classList.remove("active");
+    // فتح وإغلاق القائمة عند الضغط على زر الهامبرجر
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navLinks.classList.toggle('active');
+        });
     }
-}
 
+    // إغلاق القائمة عند الضغط على أي رابط داخلها (للموبايل)
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            if (window.innerWidth <= 768 && navLinks) {
+                navLinks.classList.remove('active');
+            }
+        });
+    });
+
+    // إغلاق القائمة عند الضغط في أي مكان خارجها
+    document.addEventListener('click', (e) => {
+        if (navLinks && navLinks.classList.contains('active')) {
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        }
+    });
+});
 
 /* ==========================================
    2. تشغيل السلايدرات عند تحميل الصفحة
